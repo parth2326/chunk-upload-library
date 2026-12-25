@@ -37,19 +37,6 @@ npm run e2e
 
 To run the example apps, see [examples/README.md](examples/README.md).
 
-## Publish
-
-The two packages are versioned and published separately.
-
-```sh
-npm login
-npm version patch -w chunk-upload-express    # skip for the first release
-npm publish -w chunk-upload-express
-npm publish -w chunk-upload-client
-```
-
-Publishing runs the type check, tests and build first.
-
 ## License
 
 MIT
