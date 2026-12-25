@@ -1,0 +1,46 @@
+{
+  "name": "chunk-upload-client",
+  "version": "0.1.0",
+  "description": "Resumable, parallel chunked file uploads for the browser, with React and Angular bindings",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    },
+    "./react": {
+      "import": { "types": "./dist/react.d.ts", "default": "./dist/react.js" },
+      "require": { "types": "./dist/react.d.cts", "default": "./dist/react.cjs" }
+    },
+    "./angular": {
+      "import": { "types": "./dist/angular.d.ts", "default": "./dist/angular.js" },
+      "require": { "types": "./dist/angular.d.cts", "default": "./dist/angular.cjs" }
+    }
+  },
+  "typesVersions": { "*": { "react": ["./dist/react.d.ts"], "angular": ["./dist/angular.d.ts"] } },
+  "files": ["dist"],
+  "keywords": ["upload", "chunk", "chunked", "resumable", "react", "angular", "file"],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc -p .",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "peerDependencies": { "@angular/core": ">=17.0.0", "react": ">=18.0.0" },
+  "peerDependenciesMeta": {
+    "@angular/core": { "optional": true },
+    "react": { "optional": true }
+  },
+  "devDependencies": {
+    "@angular/core": "^22.3.4",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "jsdom": "^31.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

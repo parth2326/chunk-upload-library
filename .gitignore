@@ -1,0 +1,23 @@
+# Dependencies and build output
+node_modules/
+dist/
+.angular/
+coverage/
+*.tsbuildinfo
+*.tgz
+
+# Uploaded test data
+uploads-data/
+
+# Secrets (keep real AWS keys out of git)
+.env
+.env.*
+!.env.example
+
+# Logs, editors and operating systems
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db

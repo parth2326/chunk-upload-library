@@ -1,0 +1,48 @@
+{
+  "name": "chunk-upload-express",
+  "version": "0.1.0",
+  "description": "Express middleware for resumable, parallel chunked file uploads to disk or S3",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    },
+    "./s3": {
+      "import": { "types": "./dist/s3.d.ts", "default": "./dist/s3.js" },
+      "require": { "types": "./dist/s3.d.cts", "default": "./dist/s3.cjs" }
+    }
+  },
+  "typesVersions": { "*": { "s3": ["./dist/s3.d.ts"] } },
+  "files": ["dist"],
+  "sideEffects": false,
+  "engines": { "node": ">=20" },
+  "keywords": ["express", "upload", "chunk", "chunked", "resumable", "multipart", "s3"],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc -p .",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "peerDependencies": {
+    "@aws-sdk/client-s3": "^3.0.0",
+    "@types/express": "^4.17.0 || ^5.0.0",
+    "express": "^4.18.0 || ^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@aws-sdk/client-s3": { "optional": true },
+    "@types/express": { "optional": true }
+  },
+  "devDependencies": {
+    "@aws-sdk/client-s3": "^3.1197.0",
+    "@types/express": "^5.0.6",
+    "@types/supertest": "*",
+    "express": "^5.3.0",
+    "express4": "npm:express@^4.21.0",
+    "supertest": "^7.3.2"
+  }
+}

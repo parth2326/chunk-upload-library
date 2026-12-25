@@ -1,0 +1,24 @@
+{
+  "name": "chunk-upload-workspace",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "backend-library",
+    "frontend-library",
+    "examples/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w chunk-upload-express && npm run build -w chunk-upload-client",
+    "test": "npm test -w chunk-upload-express && npm test -w chunk-upload-client",
+    "typecheck": "npm run typecheck -w chunk-upload-express && npm run typecheck -w chunk-upload-client",
+    "e2e": "node e2e/run.mjs",
+    "build:examples": "npm run build -w example-react && npm run build -w example-angular"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "playwright": "^1.66.1",
+    "tsup": "^9.0.0",
+    "typescript": "~6.0.0",
+    "vitest": "^5.1.2"
+  }
+}
